@@ -7,7 +7,7 @@ import { tiny, small, medium, large } from './data.js';
 
 import Benchtable from 'benchtable';
 
-const suite = new Benchtable;
+const suite = new Benchtable('decode', { maxTime: 1 });
 
 suite
 	.addFunction('msgpack-x', (m) => { decode(m); })

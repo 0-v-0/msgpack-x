@@ -30,11 +30,11 @@ const result: Uint8Array[] = [],
 		const size = str.length,
 			result = encoder.encodeInto(str + '', mem.subarray(outbuf, BUFSIZE - exp.getpos()))
 		if (result.read == size) {
-			beginStr(result.written!)
-			move(result.written!)
+			beginStr(result.written)
+			move(result.written)
 			return
 		}
-		const buf = encoder.encode(str.substring(result.read!))
+		const buf = encoder.encode(str.substring(result.read))
 		beginStr(buf.length)
 		flush()
 		write(buf)
@@ -118,7 +118,7 @@ export function encode(...values: any[]) {
 		return result.pop()
 
 	let offset = 0
-	for (let arr of result)
+	for (const arr of result)
 		offset += arr.length
 	const buf = new Uint8Array(offset)
 	offset = 0

@@ -2,7 +2,6 @@
   "name": "msgpack-x",
   "version": "0.0.1",
   "description": "A wasm implementation of MessagePack",
-  "packageManager": "pnpm@8.3.1",
   "files": [
     "index.js",
     "dist/*.js"
@@ -11,16 +10,16 @@
   "license": "MIT",
   "devDependencies": {
     "@msgpack/msgpack": "3.0.0-beta2",
-    "@types/node": "^18.16.3",
+    "@types/node": "^20.14.9",
     "@ygoe/msgpack": "^1.0.3",
-    "benchmark": "^2.1.4",
     "benchtable": "^0.1.0",
-    "chai": "^4.3.7",
-    "mocha": "^10.2.0",
+    "chai": "^5.1.1",
+    "mocha": "^10.5.2",
     "msgpack-js": "^0.3.0",
     "msgpack-lite": "^0.1.26",
-    "tsup": "^6.7.0",
-    "typescript": "^5.0.4"
+    "terser": "^5.31.1",
+    "tsup": "^8.1.0",
+    "typescript": "^5.5.3"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

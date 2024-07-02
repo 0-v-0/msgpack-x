@@ -6,7 +6,7 @@ import msgpack from '@msgpack/msgpack';
 import { tiny, small, medium, large } from './data.js';
 import Benchtable from 'benchtable';
 
-const suite = new Benchtable;
+const suite = new Benchtable('encode', { maxTime: 1 });
 
 suite
 	.addFunction('msgpack-x', x => { encode(x); })
