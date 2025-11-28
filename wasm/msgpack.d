@@ -11,7 +11,7 @@ import core.bitop;
 
 struct OutputBuffer {
 	void opOpAssign(string op : "~", T)(T rhs) {
-		this ~= (cast(char*)&rhs)[0..T.sizeof];
+		this ~= (cast(char*)&rhs)[0 .. T.sizeof];
 	}
 
 	void opOpAssign(string op : "~")(const(void)[] s) {
@@ -22,8 +22,9 @@ struct OutputBuffer {
 			auto outlen = remain < outbuf.length ? remain : outbuf.length;
 			outlen -= pos;
 			memcpy(outbuf.ptr + pos, s.ptr, outlen);
-			s = s[outlen..$];
-			if (outlen+pos != outbuf.length) break;
+			s = s[outlen .. $];
+			if (outlen + pos != outbuf.length)
+				break;
 			pos = 0;
 			remain -= outbuf.length;
 			output(outbuf[]);
@@ -38,10 +39,9 @@ OutputBuffer buf;
  * MessagePack type-information format
  *
  * See_Also:
- *  $(LINK2 http://redmine.msgpack.org/projects/msgpack/wiki/FormatSpec, MessagePack Specificaton)
+ * [MessagePack Specification](http://redmine.msgpack.org/projects/msgpack/wiki/FormatSpec)
  */
-enum Format : ubyte
-{
+enum Format : ubyte {
 	NONE,
 
 	// unsinged integer
@@ -88,8 +88,8 @@ enum Format : ubyte
 	MAP32 = 0xdf,
 }
 
-T toBE(T)(in T value) @trusted if(T.sizeof > 1)
-{
+T toBE(T)(in T value) @trusted
+if (T.sizeof > 1) {
 	version (LittleEndian) {
 		static if (T.sizeof == 2)
 			return byteswap(value);
@@ -101,9 +101,9 @@ T toBE(T)(in T value) @trusted if(T.sizeof > 1)
 		return value;
 }
 
-extern(C):
+extern (C):
 
-export byte[48<<10] outbuf;
+export byte[48 << 10] outbuf;
 size_t pos;
 
 private:
@@ -138,7 +138,7 @@ void put(ubyte value) {
 	buf ~= value;
 }
 
-void packI32(int value){
+void packI32(int value) {
 	packI64(value);
 }
 
@@ -180,16 +180,22 @@ void packI64(long value) {
 
 void packU64(ulong value) {
 	buf ~= Format.UINT64;
-	buf ~= toBE(cast(ulong) value);
+	buf ~= toBE(cast(ulong)value);
 }
 
 void packFP(double value) {
 	/**
 	 * For float/double type (de)serialization
 	 */
-	union _f { float f; uint i; }
+	union _f {
+		float f;
+		uint i;
+	}
 
-	union _d { double f; ulong i; }
+	union _d {
+		double f;
+		ulong i;
+	}
 
 	auto f = _f(cast(float)value);
 	if (f.f != f.f || f.f == value) {
@@ -202,7 +208,7 @@ void packFP(double value) {
 }
 
 void beginRaw(size_t len) {
-    begin!(Format.BIN8, Format.BIN16, 0)(len);
+	begin!(Format.BIN8, Format.BIN16, 0)(len);
 }
 
 void beginStr(size_t len) {
@@ -217,9 +223,7 @@ void beginMap(size_t len) {
 	begin!(Format.MAP, Format.MAP16)(len);
 }
 
-size_t getpos() {
-	return pos;
-}
+size_t getPos() => pos;
 
 void move(size_t n) {
 	pos += n;
@@ -231,4 +235,3 @@ void flush() {
 		pos = 0;
 	}
 }
-

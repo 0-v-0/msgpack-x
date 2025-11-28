@@ -12,7 +12,7 @@ interface MsgpackWasm {
 	beginStr(size: number): void
 	beginArray(size: number): void
 	beginMap(size: number): void
-	getpos(): number
+	getPos(): number
 	move(size: number): number
 	flush(): void
 }
@@ -28,7 +28,7 @@ const result: Uint8Array[] = [],
 	mem = new Uint8Array(exp.memory.buffer),
 	encodeStr = (str: string) => {
 		const size = str.length,
-			result = encoder.encodeInto(str + '', mem.subarray(outbuf, BUFSIZE - exp.getpos()))
+			result = encoder.encodeInto(str, mem.subarray(outbuf, BUFSIZE - exp.getPos()))
 		if (result.read == size) {
 			beginStr(result.written)
 			move(result.written)
@@ -41,13 +41,13 @@ const result: Uint8Array[] = [],
 	}
 
 const
-	{ getpos, outbuf, beginStr, flush, move } = exp,
+	{ getPos, outbuf, beginStr, flush, move } = exp,
 	encoder = new TextEncoder,
 	decoder = new TextDecoder('utf-8', { fatal: true }),
 	BUFSIZE = 48 << 10,
 	write = (buf: Uint8Array) => {
 		while (buf.length) {
-			const pos = getpos(),
+			const pos = getPos(),
 				chunk = Math.min(buf.length, BUFSIZE - pos)
 			mem.set(buf.subarray(0, chunk), outbuf + pos)
 			move(chunk)
