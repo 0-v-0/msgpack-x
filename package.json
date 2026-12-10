@@ -17,7 +17,7 @@
     "mocha": "^10.5.2",
     "msgpack-js": "^0.3.0",
     "msgpack-lite": "^0.1.26",
-    "terser": "^5.31.1",
+    "terser": "^5.51.3",
     "tsup": "^8.1.0",
     "typescript": "^5.5.3"
   },
